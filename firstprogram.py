@@ -1,10 +1,5 @@
-nums = (1,4,9, 16, 25, 36, 49, 64, 81, 100)
-idx = 0
-x= 64
-
-while idx < len(nums):
-    if (nums[idx] == x):
-        print("found at: ",idx)
-    else:
-        print("Finding...")
-    idx += 1
+a = int(input("Enter your hostel/flat rent amount: "))
+b = int(input("Enter the amount of food oder: "))
+c = int (input("How many of you are : "))
+d = (a+b)/2
+print("Each of you will pay: Rs", d)
