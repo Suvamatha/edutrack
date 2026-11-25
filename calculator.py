@@ -30,6 +30,12 @@ def save_history(equation, result):
 
 
 def calculate(user_input):
+    user_input = user_input.replace("+", " + ")
+    if not user_input.startswith("-"):
+        user_input = user_input.replace("-"," - ")
+        
+    user_input = user_input.replace("*", " * ")
+    user_input = user_input.replace("/", " / ")
     parts = user_input.split()
 
     if len(parts) != 3:
@@ -46,12 +52,14 @@ def calculate(user_input):
 
     if op == '+':
         result = num1 + num2
+    
+    elif op == '-':
+        result = num1 - num2
+        
 
     elif op == '*':
         result = num1 * num2
 
-    elif op == '-':
-        result = num1 - num2
 
     elif op == '/':
         if num2 == 0:
