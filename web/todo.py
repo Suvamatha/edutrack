@@ -19,6 +19,23 @@ def show_tasks():
         print(f"{number}.[{mark}]{title}")
         number = number + 1
 
+def delete_tasks(number):
+    if number >= 1 and number <= len(tasks):
+        removed = tasks.pop(number - 1)
+        print("task removed!!", removed["title"])
+    else:
+        print("no tasks to delete")
+
+
+
+def mark_tasks(number):
+    if(number >= 1 and number <= len(tasks)):
+        tasks[number - 1]["done"] = True          
+        print("Marked done!!")
+    else:
+        print("No such task to marked")
+
+
 def main():
     while True:
         choice = input(
@@ -47,24 +64,17 @@ def main():
 
         elif choice == "3":
             try:
-                number = int(input("Enter the task number: "))
-                if(number >= 1 and number <= len(tasks)):
-                    tasks[number - 1]["done"] = True
-                    print("Marked as done")
-                else:
-                    print("No such task")
-            except ValueError :
-                print("please enter a whole number")
+                number = int(input("Enter the number to marks the tasks"))
+                mark_tasks(number)
+            except ValueError:
+                print("enter the whole number")
+
         elif choice == "4":
             try:
                 number = int(input("enter the task numnber to be deleted"))
-                if number >=1 and number<= len(tasks):
-                    removed = tasks.pop(number - 1)
-                    print("Task Deleted: ", removed["title"])
-                else:
-                    print("No  tasks to be deleted")
+                delete_tasks(number)
             except ValueError:
-                print("Please enter a whole number")
+                print("enter the whole number")
 
         else:
             print("Invalid choice")
