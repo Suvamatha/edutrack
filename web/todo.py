@@ -35,6 +35,18 @@ def mark_tasks(number):
     else:
         print("No such task to marked")
 
+def count_tasks():
+    completed = 0
+    pending = 0
+
+    for task in tasks:
+        if task["done"]:
+            completed += 1
+        else:
+            pending  += 1
+    print("completed: ", completed)
+    print("pending: ", pending)
+
 
 def main():
     while True:
@@ -44,6 +56,7 @@ def main():
             "2. Show tasks\n"
             "3. Mark task done\n"
             "4. Delete task\n"
+            "5. Count task\n"
             "e. Exit\n"
             "Enter your choice: "
         ).strip().lower()
@@ -75,6 +88,9 @@ def main():
                 delete_tasks(number)
             except ValueError:
                 print("enter the whole number")
+
+        elif choice == "5":
+            count_tasks()
 
         else:
             print("Invalid choice")
