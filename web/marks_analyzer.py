@@ -1,10 +1,34 @@
-students = [
-    {"name": "Ram", "marks": 78},
-    {"name": "Sita", "marks": 92},
-    {"name": "Hari", "marks": 65},
-    {"name": "Gita", "marks": 85},
-    {"name": "Bikash", "marks": 55},
-]
+STUDENTS_FILE = "students.csv"
+
+students = []
+
+
+def load_students():
+    try:
+        with open(STUDENTS_FILE, "r") as file:
+            lines = file.readlines()
+    except FileNotFoundError:
+        return
+
+    for line in lines[1:]:
+        parts = line.strip().split(",")
+
+        if len(parts) != 2:
+            continue
+
+        try:
+            marks = float(parts[1])
+        except ValueError:
+            continue
+
+        students.append({"name": parts[0], "marks": marks})
+
+
+def save_students():
+    with open(STUDENTS_FILE, "w") as file:
+        file.write("name,marks\n")
+        for student in students:
+            file.write(f"{student['name']},{student['marks']}\n")
 
 
 def get_all_marks():
@@ -34,6 +58,7 @@ def median(numbers):
 
 def add_student(name, marks):
     students.append({"name": name, "marks": marks})
+    save_students()
     print("Student added")
 
 
@@ -68,26 +93,26 @@ def show_ranking():
     rank = 1
     for student in ranked:
         print(f"{rank}. {student['name']} - {student['marks']}")
-        rank +=  1
+        rank += 1
+
 
 def show_above_average():
     if not students:
-        print("No students yets")
+        print("No students yet")
         return
-        
-    ranked  = sorted(students, key = get_marks, reverse=True)
+
+    ranked = sorted(students, key=get_marks, reverse=True)
     avg = average(get_all_marks())
     rank = 1
-    
     for student in ranked:
-        if(student["marks"] > avg):
+        if student["marks"] > avg:
             print(f"{rank}. {student['name']} - {student['marks']}")
             rank += 1
-        
-
 
 
 def main():
+    load_students()
+
     while True:
         choice = input(
             "\n--- Student Marks Analyzer ---\n"
@@ -95,7 +120,7 @@ def main():
             "2. Show students\n"
             "3. Show statistics\n"
             "4. Show ranking\n"
-            "5. show above average\n"
+            "5. Show above average\n"
             "e. Exit\n"
             "Enter your choice: "
         ).strip().lower()
@@ -107,6 +132,8 @@ def main():
             name = input("Student name: ").strip()
             if name == "":
                 print("Name can't be empty")
+            elif "," in name:
+                print("Name can't contain a comma")
             else:
                 try:
                     marks = float(input("Marks (0 to 100): "))
@@ -122,7 +149,6 @@ def main():
             show_statistics()
         elif choice == "4":
             show_ranking()
-
         elif choice == "5":
             show_above_average()
         else:
@@ -130,4 +156,3 @@ def main():
 
 
 main()
-
