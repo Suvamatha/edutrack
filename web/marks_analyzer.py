@@ -98,18 +98,23 @@ def show_ranking():
 
 def show_above_average():
     if not students:
-        print("No students yet")
+        print("No students to show")
         return
-
-    ranked = sorted(students, key=get_marks, reverse=True)
+    
     avg = average(get_all_marks())
+    ranked = sorted(students, key=get_marks, reverse=True)
+
     rank = 1
+    found = 0
+
+    if found == 0:
+        print("No student is above the avg")
+
     for student in ranked:
         if student["marks"] > avg:
+            found+=1
             print(f"{rank}. {student['name']} - {student['marks']}")
-            rank += 1
-
-
+            rank +=1
 def main():
     load_students()
 
