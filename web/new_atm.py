@@ -1,13 +1,39 @@
+import json
 
+USERS_FILE = "users.json"
+ACCOUNT_FILE = "account.json"
 credentials = []
 
+def load_data(filename):
+    try:
+        with open(filename,"r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return[]
+
+def save_data(data,filename):
+    with open(filename,"w")as file:
+        json.dump(data,file,indent=4)
+
+user = load_data(USERS_FILE)
+account = load_data(ACCOUNT_FILE)
+
+
+
+credentials = load_users()
 
 def signup(username, password):
     credentials.append({
         "username": username,
         "password": password,
-        "balance": 0
     })
+
+    account.append({
+        "username": username,
+        "balance":0
+    })
+    save_data(user, USERS_FILE)
+    save_data(account,ACCOUNT_FILE)
 
 
 def add_balance(credential, amount):
