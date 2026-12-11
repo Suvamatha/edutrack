@@ -1,6 +1,6 @@
 {
-    "student_id": 1,
+    "id": 1,
     "name": "suvam",
     "age": 22,
-    "course": "flutter"
+    "course": "Python"
 }
