@@ -3,11 +3,11 @@ class Person:
         self.__name = name
         self.__age = age
 
-    # def get_age(self):
-    #     return self.__age
+    def get_age(self):
+        return self.__age
 
-    # def get_name(self):
-    #     return self.__name
+    def get_name(self):
+        return self.__name
 
     
     def show_info(self):
@@ -32,6 +32,18 @@ class Student(Person):
         super().show_info()
         print("Course: ",self.course)
 
+    def check_eligibility(self):
+        if self.get_age()>= 18:
+            print("Eligible")
+        else:
+            print("Not Eligible")
+
+    def check_scholarship(self):
+        if self.get_age()>= 21:
+            print("Eligible for schoolarship")
+        else:
+            print("Not Eligible for schoolarship")
+
 class Teacher(Person):
     def __init__(self,name,age,subject):
         super().__init__(name,age)
@@ -44,14 +56,12 @@ class Teacher(Person):
 
 
 def main():
-    student = Student("Suvam",22,"software Enginerring")
-    # print(student.get_age())
-    # student.set_age(25)
-    # print(student.get_age())
-    # student.set_age(-100)
-    # print(student.get_age())
+    student = Student("Suvam",10,"software Enginerring")
+    print(student._Person__age)
     teacher = Teacher("Ram", 35,"python")
     student.show_student_info()
+    student.check_eligibility()
+    student.check_scholarship()
     teacher.show_teacher_info()
 
 main()
